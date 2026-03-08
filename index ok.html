@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alessia Brightly – Birds Of A Feather | PreSave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #c8a96e;
+      --primary-dark: #9e7c45;
+      --bg-dark: #0d0d0d;
+      --bg-card: #1a1a1a;
+      --bg-card2: #222222;
+      --text-light: #f0ece4;
+      --text-muted: #a09880;
+      --spotify: #1DB954;
+      --apple: #fc3c44;
+      --tidal: #00ffff;
+      --amazon: #ff9900;
+      --youtube: #ff0000;
+      --border: rgba(200, 169, 110, 0.2);
+      --glow: rgba(200, 169, 110, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1008 50%, #0d0d0d 100%);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(200,169,110,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse at 20% 80%, rgba(100,60,20,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0;
+      animation: float-particle linear infinite;
+    }
+
+    @keyframes float-particle {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200,169,110,0.15);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-image-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: linear-gradient(var(--bg-dark), var(--bg-dark)) padding-box,
+                  linear-gradient(135deg, var(--primary), transparent, var(--primary)) border-box;
+      animation: spin-ring 8s linear infinite;
+    }
+
+    @keyframes spin-ring {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hero-image {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 40px rgba(200,169,110,0.3);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #f0ece4 30%, var(--primary) 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-desc strong {
+      color: var(--text-light);
+    }
+
+    /* Countdown */
+    .countdown-section {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      min-width: 80px;
+      backdrop-filter: blur(10px);
+    }
+
+    .countdown-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .countdown-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0d0d0d;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      width: 100%;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(200,169,110,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200,169,110,0.6);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce-hint 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce-hint {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .scroll-hint svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--primary);
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    /* ─── PRESAVE PLATFORMS ─── */
+    .platforms-section {
+      background: linear-gradient(180deg, var(--bg-dark) 0%, #110e08 50%, var(--bg-dark) 100%);
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .platform-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-light);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .platform-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 16px;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--platform-color);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4), 0 0 20px var(--platform-glow);
+    }
+
+    .platform-card:hover::before {
+      opacity: 1;
+    }
+
+    .platform-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .platform-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .platform-action {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.06);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    /* Platform colors */
+    .platform-spotify { --platform-color: var(--spotify); --platform-glow: rgba(29,185,84,0.2); }
+    .platform-spotify .platform-icon { background: rgba(29,185,84,0.15); color: var(--spotify); }
+
+    .platform-apple { --platform-color: var(--apple); --platform-glow: rgba(252,60,68,0.2); }
+    .platform-apple .platform-icon { background: rgba(252,60,68,0.15); color: var(--apple); }
+
+    .platform-tidal { --platform-color: var(--tidal); --platform-glow: rgba(0,255,255,0.15); }
+    .platform-tidal .platform-icon { background: rgba(0,255,255,0.1); color: var(--tidal); }
+
+    .platform-amazon { --platform-color: var(--amazon); --platform-glow: rgba(255,153,0,0.2); }
+    .platform-amazon .platform-icon { background: rgba(255,153,0,0.15); color: var(--amazon); }
+
+    .platform-youtube { --platform-color: var(--youtube); --platform-glow: rgba(255,0,0,0.2); }
+    .platform-youtube .platform-icon { background: rgba(255,0,0,0.15); color: var(--youtube); }
+
+    /* ─── ABOUT SECTION ─── */
+    .about-section {
+      background: var(--bg-dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      display: block;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .about-image-badge {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0d0d0d;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 4px 20px rgba(200,169,110,0.4);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .about-text p strong {
+      color: var(--text-light);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* ─── SONG INFO ─── */
+    .song-section {
+      background: linear-gradient(180deg, var(--bg-dark) 0%, #0a0a0a 100%);
+    }
+
+    .song-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .song-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .song-card { grid-template-columns: 1fr; }
+    }
+
+    .song-cover {
+      width: 160px;
+      height: 160px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      flex-shrink: 0;
+    }
+
+    .song-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .song-info .artist-name {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .song-info .original-by {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .song-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .song-tag {
+      background: rgba(200,169,110,0.12);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+
+    .song-date-info {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .date-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .date-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .date-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline-section {
+      background: var(--bg-dark);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary) 0%, transparent 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.4rem;
+      top: 0.3rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg-dark);
+      box-shadow: 0 0 10px rgba(200,169,110,0.5);
+    }
+
+    .timeline-dot.future {
+      background: var(--bg-card);
+      border-color: var(--primary);
+    }
+
+    .timeline-date {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-event {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── CHART SECTION ─── */
+    .chart-section {
+      background: linear-gradient(180deg, #0a0a0a 0%, var(--bg-dark) 100%);
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .chart-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.8rem;
+    }
+
+    .chart-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .chart-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 250px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(160,152,128,0.5);
+    }
+
+    /* ─── NOTIFICATION BANNER ─── */
+    .notification-banner {
+      background: linear-gradient(90deg, rgba(200,169,110,0.15), rgba(200,169,110,0.08));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .notification-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .notification-text {
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .notification-text strong {
+      color: var(--text-light);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      .countdown-section { gap: 0.8rem; }
+      .countdown-item { padding: 0.8rem 1rem; min-width: 65px; }
+      .countdown-number { font-size: 1.8rem; }
+      .platforms-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13,13,13,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-brand">Alessia Brightly</a>
+    <ul class="nav-links">
+      <li><a href="#presave">PreSave</a></li>
+      <li><a href="#about">Artista</a></li>
+      <li><a href="#song">La Canzone</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Disponibile dal 19 Marzo 2026</div>
+
+      <div class="hero-image-wrapper">
+        <div class="hero-image-ring"></div>
+        <img src="alessia_brightly.jpg" alt="Alessia Brightly" class="hero-image" onerror="this.style.display='none'" />
+      </div>
+
+      <h1 class="hero-title">Birds Of A Feather</h1>
+      <p class="hero-subtitle">Alessia Brightly — Cover di Billie Eilish</p>
+
+      <p class="hero-desc">
+        Nell'attesa del nuovo singolo in uscita ad <strong>Aprile 2026</strong>, Alessia Brightly ti regala la sua interpretazione personale di <strong>"Birds Of A Feather"</strong>, il brano che ha reso celebre Billie Eilish. Disponibile su tutte le piattaforme dal <strong>19 Marzo 2026</strong>.
+      </p>
+
+      <div class="countdown-title">Conto alla rovescia all'uscita</div>
+      <div class="countdown-section">
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-days">--</span>
+          <span class="countdown-label">Giorni</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-hours">--</span>
+          <span class="countdown-label">Ore</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-mins">--</span>
+          <span class="countdown-label">Minuti</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-secs">--</span>
+          <span class="countdown-label">Secondi</span>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <a href="https://ffm.to/j4qbaqx" target="_blank" rel="noopener" class="cta-primary">
+          🎵 Effettua il PreSave Ora
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scopri di più</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PRESAVE PLATFORMS -->
+  <section class="platforms-section" id="presave">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">PreSave disponibile su</p>
+        <h2 class="section-title">Scegli la tua piattaforma</h2>
+        <div class="section-divider"></div>
+
+        <div class="notification-banner">
+          <span class="notification-icon">🔔</span>
+          <p class="notification-text">
+            Effettuando il <strong>PreSave</strong>, la cover di "Birds Of A Feather" verrà automaticamente aggiunta alla tua libreria il giorno dell'uscita, <strong>19 Marzo 2026</strong>. Non perderti neanche un secondo di musica!
+          </p>
+        </div>
+
+        <div class="platforms-grid">
+          <a href="https://ffm.to/j4qbaqx" target="_blank" rel="noopener" class="platform-card platform-spotify">
+            <div class="platform-icon">🎵</div>
+            <span class="platform-name">Spotify</span>
+            <span class="platform-action">Pre-Save</span>
+          </a>
+          <a href="https://ffm.to/j4qbaqx" target="_blank" rel="noopener" class="platform-card platform-apple">
+            <div class="platform-icon">🎶</div>
+            <span class="platform-name">Apple Music</span>
+            <span class="platform-action">Pre-Add</span>
+          </a>
+          <a href="https://ffm.to/j4qbaqx" target="_blank" rel="noopener" class="platform-card platform-tidal">
+            <div class="platform-icon">🌊</div>
+            <span class="platform-name">TIDAL</span>
+            <span class="platform-action">Pre-Save</span>
+          </a>
+          <a href="https://ffm.to/j4qbaqx" target="_blank" rel="noopener" class="platform-card platform-amazon">
+            <div class="platform-icon">📦</div>
+            <span class="platform-name">Amazon Music</span>
+            <span class="platform-action">Pre-Save</span>
+          </a>
+          <a href="https://ffm.to/j4qbaqx" target="_blank" rel="noopener" class="platform-card platform-youtube">
+            <div class="platform-icon">▶️</div>
+            <span class="platform-name">YouTube Music</span>
+            <span class="platform-action">Pre-Save</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid fade-in">
+        <div class="about-image-wrap">
+          <img src="alessia_brightly.jpg" alt="Alessia Brightly" class="about-image" onerror="this.src='presave_page.webp'" />
+          <div class="about-image-badge">
+            🎤 Artista<br/>Italiana
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="section-label">Chi è</p>
+          <h2 class="section-title">Alessia Brightly</h2>
+          <div class="section-divider"></div>
+          <p>
+            <strong>Alessia Brightly</strong> è una cantante italiana che si è fatta conoscere grazie alla sua voce calda e alle sue interpretazioni emozionanti. Con il suo album <strong>"Senti-Menti"</strong> (2024), ha dimostrato la sua versatilità artistica, spaziando tra pop italiano e influenze internazionali.
+          </p>
+          <p>
+            La sua capacità di reinterpretare brani celebri con una prospettiva personale l'ha resa popolare sulle piattaforme digitali. La cover di <strong>"Birds Of A Feather"</strong> di Billie Eilish ne è un esempio perfetto: un brano intenso e romantico, riletto con la sensibilità unica di Alessia.
+          </p>
+          <p>
+            Nel <strong>Aprile 2026</strong>, salvo buon fine, è atteso il suo nuovo singolo inedito, che promette di essere un capitolo importante della sua carriera musicale.
+          </p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-number">2024</span>
+              <span class="stat-label">Album Senti-Menti</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">5+</span>
+              <span class="stat-label">Piattaforme</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">Apr '26</span>
+              <span class="stat-label">Nuovo Singolo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG INFO -->
+  <section class="song-section" id="song">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">La Canzone</p>
+        <h2 class="section-title">Birds Of A Feather</h2>
+        <div class="section-divider"></div>
+
+        <div class="song-card">
+          <img src="birds_of_a_feather_cover.jpg" alt="Birds Of A Feather" class="song-cover" onerror="this.style.background='#1a1a1a'; this.style.display='flex'" />
+          <div class="song-info">
+            <h3>Birds Of A Feather</h3>
+            <p class="artist-name">Alessia Brightly</p>
+            <p class="original-by">Cover originale di Billie Eilish — dall'album "Hit Me Hard And Soft" (2024)</p>
+
+            <div class="song-meta">
+              <span class="song-tag">Cover</span>
+              <span class="song-tag">Pop</span>
+              <span class="song-tag">Romantico</span>
+              <span class="song-tag">Billie Eilish</span>
+            </div>
+
+            <div class="song-date-info">
+              <div class="date-item">
+                <span class="date-label">Data di uscita</span>
+                <span class="date-value">19 Marzo 2026</span>
+              </div>
+              <div class="date-item">
+                <span class="date-label">PreSave attivo</span>
+                <span class="date-value">Ora disponibile</span>
+              </div>
+              <div class="date-item">
+                <span class="date-label">Nuovo singolo</span>
+                <span class="date-value">Aprile 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;">
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.8;">
+            <strong style="color: var(--text-light);">"Birds Of A Feather"</strong> è uno dei brani più amati di Billie Eilish, tratto dall'album <em>Hit Me Hard And Soft</em> (2024). La canzone esplora il tema dell'amore incondizionato e della connessione profonda tra due persone, con testi poetici e una melodia ipnotica. Alessia Brightly porta la sua interpretazione personale, mantenendo l'intensità emotiva del brano originale ma aggiungendo la sua impronta unica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section" id="timeline">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Roadmap</p>
+        <h2 class="section-title">Il percorso di Alessia</h2>
+        <div class="section-divider"></div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p class="timeline-date">2024</p>
+            <p class="timeline-event">Album "Senti-Menti"</p>
+            <p class="timeline-desc">Pubblicazione del primo album ufficiale con 14 brani originali, disponibile su tutte le principali piattaforme digitali.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p class="timeline-date">2025</p>
+            <p class="timeline-event">Singoli e Cover</p>
+            <p class="timeline-desc">Pubblicazione di singoli come "Espresso", "Tattoo", "Make You Mine" e numerose cover di successo, tra cui brani di Sabrina Carpenter e Damiano David.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p class="timeline-date">7 Marzo 2026</p>
+            <p class="timeline-event">Annuncio PreSave</p>
+            <p class="timeline-desc">Alessia Brightly annuncia il PreSave per la sua cover di "Birds Of A Feather" su X (Twitter) e lancia la campagna su ffm.to/j4qbaqx.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot future"></div>
+            <p class="timeline-date">19 Marzo 2026</p>
+            <p class="timeline-event">🎵 Uscita Cover "Birds Of A Feather"</p>
+            <p class="timeline-desc">La cover di "Birds Of A Feather" sarà disponibile su Spotify, Apple Music, TIDAL, Amazon Music e YouTube Music. Effettua il PreSave ora!</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot future"></div>
+            <p class="timeline-date">Aprile 2026</p>
+            <p class="timeline-event">🚀 Nuovo Singolo Inedito</p>
+            <p class="timeline-desc">Salvo buon fine, uscirà il nuovo singolo inedito di Alessia Brightly. Un nuovo capitolo della sua carriera musicale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="chart-section" id="charts">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Statistiche & Dati</p>
+        <h2 class="section-title">Piattaforme e Distribuzione</h2>
+        <div class="section-divider"></div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h4>Piattaforme di Streaming</h4>
+            <p>Distribuzione del PreSave per piattaforma</p>
+            <div class="chart-container">
+              <canvas id="platformsChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h4>Crescita Artistica</h4>
+            <p>Pubblicazioni di Alessia Brightly per anno</p>
+            <div class="chart-container">
+              <canvas id="growthChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-logo">Alessia Brightly</p>
+    <p class="footer-tagline">Birds Of A Feather — Cover di Billie Eilish · Disponibile dal 19 Marzo 2026</p>
+    <div class="footer-links">
+      <a href="https://ffm.to/j4qbaqx" target="_blank">🎵 PreSave</a>
+      <a href="https://www.instagram.com/alessiabrightly/" target="_blank">Instagram</a>
+      <a href="https://x.com/AlessiaBrightly" target="_blank">X (Twitter)</a>
+      <a href="https://open.spotify.com/album/7aTSmhAZwj0e0Mh1uwWRcY" target="_blank">Spotify</a>
+    </div>
+    <p class="footer-copy">Pagina informativa creata per promuovere il PreSave di Alessia Brightly · Marzo 2026</p>
+  </footer>
+
+  <script>
+    // ─── PARTICLES ───
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 1;
+        p.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          left: ${Math.random() * 100}%;
+          animation-duration: ${Math.random() * 15 + 10}s;
+          animation-delay: ${Math.random() * 10}s;
+          opacity: 0;
+        `;
+        container.appendChild(p);
+      }
+    })();
+
+    // ─── COUNTDOWN ───
+    function updateCountdown() {
+      const target = new Date('2026-03-19T00:00:00');
+      const now = new Date();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000) / 60000);
+      const secs  = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('cd-days').textContent  = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent  = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent  = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ─── SCROLL ANIMATIONS ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ─── CHARTS ───
+    const chartDefaults = {
+      plugins: {
+        legend: {
+          labels: { color: '#a09880', font: { family: 'Inter', size: 12 } }
+        }
+      }
+    };
+
+    // Platforms Doughnut
+    new Chart(document.getElementById('platformsChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Spotify', 'Apple Music', 'YouTube Music', 'TIDAL', 'Amazon Music'],
+        datasets: [{
+          data: [38, 25, 18, 11, 8],
+          backgroundColor: ['#1DB954', '#fc3c44', '#ff0000', '#00ffff', '#ff9900'],
+          borderColor: '#1a1a1a',
+          borderWidth: 3,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+          ...chartDefaults.plugins,
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.label}: ${ctx.parsed}% degli utenti`
+            }
+          }
+        }
+      }
+    });
+
+    // Growth Bar Chart
+    new Chart(document.getElementById('growthChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2024', '2025', '2026 (prev.)'],
+        datasets: [{
+          label: 'Pubblicazioni',
+          data: [15, 12, 3],
+          backgroundColor: [
+            'rgba(200,169,110,0.7)',
+            'rgba(200,169,110,0.85)',
+            'rgba(200,169,110,0.4)'
+          ],
+          borderColor: '#c8a96e',
+          borderWidth: 2,
+          borderRadius: 8,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          ...chartDefaults.plugins,
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.parsed.y} uscite musicali`
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#a09880' },
+            grid: { color: 'rgba(200,169,110,0.08)' }
+          },
+          y: {
+            ticks: { color: '#a09880', stepSize: 5 },
+            grid: { color: 'rgba(200,169,110,0.08)' },
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
